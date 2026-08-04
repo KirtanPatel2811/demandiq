@@ -1,0 +1,28 @@
+# Data — never commit (Favorita raw is several GB, processed/sample data regenerates easily)
+data/raw/
+data/raw_sample/
+data/processed/
+
+# Models and experiment tracking
+models/
+mlruns/
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+*.egg-info/
+
+# Env
+.env
+.venv/
+venv/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Reports (regeneratable)
+reports/*.png
+reports/*.html

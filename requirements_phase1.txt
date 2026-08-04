@@ -1,0 +1,6 @@
+# requirements_phase1.txt — just what Phase 1 needs, we'll grow this file as later phases need more
+polars==1.9.0
+pandas==2.2.3
+numpy==1.26.4
+pyarrow==17.0.0
+pytest==8.3.3
