@@ -144,7 +144,15 @@ def fit_and_forecast(
         params.update({"objective": "regression", "metric": "rmse"})
 
     train_set = lgb.Dataset(X_train, label=y_train, categorical_feature=CATEGORICAL_COLS)
-    model = lgb.train(params, train_set, num_boost_round=n_estimators)
+    # valid_sets=[train_set] + log_evaluation gives periodic RMSE printouts
+    # during training (LightGBM is otherwise completely silent) — this is
+    # training-set RMSE for visibility only, NOT the held-out test score;
+    # the real evaluation still happens via evaluator.py on X_test below.
+    model = lgb.train(
+        params, train_set, num_boost_round=n_estimators,
+        valid_sets=[train_set], valid_names=["train"],
+        callbacks=[lgb.log_evaluation(period=50)],
+    )
 
     raw_pred = model.predict(X_test)
     test_pred = signed_expm1(raw_pred) if objective == "regression_log" else raw_pred
